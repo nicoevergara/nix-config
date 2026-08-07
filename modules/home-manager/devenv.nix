@@ -24,21 +24,19 @@ let
     postgresql
   ];
 
-  programs = {
-    ghostty = {
-      enable = true;
-      package = with unstable-pkgs; if stdenv.isDarwin then ghostty-bin else ghostty;
-      enableZshIntegration = true;
-      settings = {
-        command = "${stable-pkgs.nushell}/bin/nu";
-      };
-    };
-  };
-
   general-programs = {
     home.packages = nix-lang-packages ++ ai-tooling-packages ++ infra-packages;
 
     programs = {
+      ghostty = {
+        enable = true;
+        package = with unstable-pkgs; if stdenv.isDarwin then ghostty-bin else ghostty;
+        enableZshIntegration = true;
+        settings = {
+          command = "${stable-pkgs.nushell}/bin/nu";
+        };
+      };
+
       zed-editor = {
         enable = true;
         userSettings = {
@@ -48,6 +46,7 @@ let
           "nix"
           "nil"
           "docker"
+          "gleam"
         ];
       };
 

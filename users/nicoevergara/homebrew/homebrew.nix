@@ -14,6 +14,9 @@ let
     "whatsapp"
     "betterdisplay"
     "rectangle-pro"
+    "proton-pass"
+    "reverso"
+    "proton-drive"
   ];
 
   browser-pkgs = [
