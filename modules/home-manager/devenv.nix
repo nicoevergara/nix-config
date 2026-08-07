@@ -24,18 +24,13 @@ let
     postgresql
   ];
 
-  linux-only-programs = {
-    programs = {
-      ghostty = {
-        enable = true;
-        enableZshIntegration = true;
-        settings = {
-          command = "${stable-pkgs.nushell}/bin/nu";
-        };
-      };
-
-      zen = {
-        enable = true;
+  programs = {
+    ghostty = {
+      enable = true;
+      package = with unstable-pkgs; if stdenv.isDarwin then ghostty-bin else ghostty;
+      enableZshIntegration = true;
+      settings = {
+        command = "${stable-pkgs.nushell}/bin/nu";
       };
     };
   };
@@ -151,5 +146,4 @@ let
 in
 lib.mkMerge [
   general-programs
-  (lib.mkIf (!isDarwin) linux-only-programs)
 ]

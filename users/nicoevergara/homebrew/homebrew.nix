@@ -25,7 +25,6 @@ let
     "claude"
     "tableplus"
     "docker-desktop"
-    "ghostty"
   ];
 
 in

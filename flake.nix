@@ -64,29 +64,31 @@
           config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) allowUnfreePackages;
         }
       );
-      darwin-configuration = { pkgs, ... }: {
-        # Necessary for using flakes on this system.
-        nix.settings.experimental-features = "nix-command flakes";
+      darwin-configuration =
+        { pkgs, ... }:
+        {
+          # Necessary for using flakes on this system.
+          nix.settings.experimental-features = "nix-command flakes";
 
-        fonts.packages = [
-          pkgs.maple-mono.NF
-        ];
+          fonts.packages = [
+            pkgs.maple-mono.NF
+          ];
 
-        users.users.${username} = {
-          name = username;
-          home = "/Users/${username}";
+          users.users.${username} = {
+            name = username;
+            home = "/Users/${username}";
+          };
+
+          system = {
+            configurationRevision = self.rev or self.dirtyRev or null;
+            stateVersion = 6;
+            primaryUser = username;
+          };
+
+          nixpkgs = {
+            hostPlatform = darwinSystem;
+          };
         };
-
-        system = {
-          configurationRevision = self.rev or self.dirtyRev or null;
-          stateVersion = 6;
-          primaryUser = username;
-        };
-
-        nixpkgs = {
-          hostPlatform = darwinSystem;
-        };
-      };
     in
     {
       formatter = forAllSystems (system: nixpkgs-unstable.legacyPackages.${system}.nixfmt);
