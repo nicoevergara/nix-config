@@ -194,3 +194,7 @@ $env.config.explore = {
 #    load-env $ssh_agent_env
 #    $ssh_agent_env | save --force $ssh_agent_file
 #}
+
+
+jj util completion nushell | save -f completions-jj.nu
+# use completions-jj.nu *  # Or `source completions-jj.nu`
