@@ -24,8 +24,8 @@ let
   ];
 
   dev-pkgs = [
-    "google-gemini"
     "claude"
+    "kimi"
     "tableplus"
     "docker-desktop"
   ];
