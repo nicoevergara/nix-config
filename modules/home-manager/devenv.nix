@@ -119,7 +119,9 @@ in
 
     nushell = {
       enable = true;
-      extraConfig = builtins.readFile ../shells/configs/nushell/config.nu;
+      extraConfig =
+        builtins.readFile ../shells/configs/nushell/config.nu
+        + builtins.readFile ../shells/configs/nushell/completions-jj.nu;
     };
 
     git = {
