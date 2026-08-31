@@ -46,6 +46,9 @@ in
       enable = true;
       settings = {
         user = user-config;
+        ui = {
+          editor = "nvim";
+        };
       };
     };
 
