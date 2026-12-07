@@ -18,6 +18,7 @@ let
   ai-tooling-packages = with unstable-pkgs; [
     gemini-cli
     claude-code
+    opencode
   ];
 
   infra-packages = with stable-pkgs; [

@@ -11,6 +11,9 @@ let
     "betterdisplay"
     "rectangle-pro"
     "reverso"
+    "steam"
+    "obsidian"
+    "discord"
   ];
 
   proton-pkgs = [
@@ -35,7 +38,10 @@ let
   dev-pkgs = [
     "claude"
     "kimi"
+    "opencode-desktop"
     "docker-desktop"
+    "zed"
+    "insomnia"
   ]
   ++ lib.optionals isWork [ "tableplus" ];
 
