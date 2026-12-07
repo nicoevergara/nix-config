@@ -3,6 +3,7 @@
   stable-pkgs,
   unstable-pkgs,
   isDarwin ? false,
+  isWork ? false,
   ...
 }:
 let

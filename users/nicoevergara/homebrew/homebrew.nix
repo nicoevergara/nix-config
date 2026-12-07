@@ -1,23 +1,32 @@
 {
+  lib,
   username,
+  isWork ? false,
   ...
 }:
 let
   general-pkgs = [
-    "brainfm"
-    "whatsapp"
-    "betterdisplay"
-    "proton-meet"
-    "proton-mail"
-    "protonvpn"
     "filen"
     "whatsapp"
     "betterdisplay"
     "rectangle-pro"
-    "proton-pass"
     "reverso"
+  ];
+
+  proton-pkgs = [
+    "proton-meet"
+    "proton-mail"
+    "protonvpn"
+    "proton-pass"
     "proton-drive"
   ];
+
+  audio-pkgs = [
+    "brainfm"
+    "spotify"
+  ];
+
+  work-pkgs = [ "clickup" ];
 
   browser-pkgs = [
     "zen"
@@ -26,9 +35,9 @@ let
   dev-pkgs = [
     "claude"
     "kimi"
-    "tableplus"
     "docker-desktop"
-  ];
+  ]
+  ++ lib.optionals isWork [ "tableplus" ];
 
 in
 {
@@ -44,6 +53,12 @@ in
     onActivation = {
       cleanup = "zap";
     };
-    casks = general-pkgs ++ browser-pkgs ++ dev-pkgs;
+    casks =
+      general-pkgs
+      ++ audio-pkgs
+      ++ browser-pkgs
+      ++ dev-pkgs
+      ++ lib.optionals (!isWork) proton-pkgs
+      ++ lib.optionals isWork work-pkgs;
   };
 }

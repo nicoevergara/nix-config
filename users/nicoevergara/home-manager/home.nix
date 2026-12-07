@@ -1,6 +1,7 @@
 {
   lib,
   isDarwin ? false,
+  isWork ? false,
   ...
 }:
 let
@@ -15,5 +16,5 @@ in
   ++ lib.optionals isDarwin [ ./darwin.nix ]
   ++ lib.optionals (!isDarwin) [ ./linux.nix ];
 
-  home.stateVersion = "25.11";
+  home.stateVersion = "26.05";
 }

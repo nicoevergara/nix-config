@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager = {
@@ -20,7 +20,7 @@
 
     mac-app-util = {
       url = "github:hraban/mac-app-util";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
     plasma-manager = {
@@ -108,6 +108,7 @@
                 extraSpecialArgs = {
                   inherit username;
                   isDarwin = false;
+                  isWork = false;
                   stable-pkgs = nixpkgs.legacyPackages."x86_64-linux";
                   unstable-pkgs = unstable-pkgs."x86_64-linux";
                 };
@@ -124,6 +125,7 @@
           system = darwinSystem;
           specialArgs = {
             inherit inputs username;
+            isWork = false;
           };
           modules = [
             darwin-configuration
@@ -145,6 +147,7 @@
                   stable-pkgs = nixpkgs.legacyPackages.${darwinSystem};
                   unstable-pkgs = unstable-pkgs.${darwinSystem};
                   isDarwin = true;
+                  isWork = false;
 
                   inherit username;
                 };
@@ -157,6 +160,7 @@
           system = darwinSystem;
           specialArgs = {
             inherit inputs username;
+            isWork = true;
           };
           modules = [
             darwin-configuration
@@ -178,6 +182,7 @@
                   stable-pkgs = nixpkgs.legacyPackages.${darwinSystem};
                   unstable-pkgs = unstable-pkgs.${darwinSystem};
                   isDarwin = true;
+                  isWork = true;
 
                   inherit username;
                 };
